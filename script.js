@@ -11,6 +11,8 @@ let income = 0;
 let expense = 0;
 let balance = 0;
 
+let transactionList = [];
+
 form.addEventListener("click", (e) => {
   e.preventDefault();
 
@@ -33,20 +35,28 @@ form.addEventListener("click", (e) => {
                   <p class="${dropDown.value === "Income" ? "green" : "red"}">${dropDown.value === "Income" ? "+" : "-"} ₹${amount.toLocaleString("en-IN")}</p>
                 `;
 
+      lsI = localStorage.setItem("income", `${amount}`);
+
       // Income Calculator
 
-      let amountValue = Number(inputs[1].value)
+      let amountValue = Number(inputs[1].value);
 
       if (dropDown.value === "Income") {
+        lsI = localStorage.setItem("income", `${income}`);
         income += amountValue;
-        summaryCards.querySelector(".income p").textContent = `₹${income.toLocaleString("en-IN")}`;
-    } else {
+        console.log(lsI);
+
+        summaryCards.querySelector(".income p").textContent =
+          `₹${income.toLocaleString("en-IN")}`;
+      } else {
         expense += amountValue;
-        summaryCards.querySelector(".expense p").textContent = `₹${expense.toLocaleString("en-IN")}`;
-      } 
+        summaryCards.querySelector(".expense p").textContent =
+          `₹${expense.toLocaleString("en-IN")}`;
+      }
 
       balance = income - expense;
-      summaryCards.querySelector(".balance p").textContent = `₹${balance.toLocaleString("en-IN")}`;
+      summaryCards.querySelector(".balance p").textContent =
+        `₹${balance.toLocaleString("en-IN")}`;
 
       console.log("income => ", income);
       console.log("expense => ", expense);
@@ -61,3 +71,5 @@ form.addEventListener("click", (e) => {
     tContainer.prepend(transaction);
   }
 });
+
+transactionList.forEach((e) => {});
